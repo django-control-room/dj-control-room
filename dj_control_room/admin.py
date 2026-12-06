@@ -2,11 +2,11 @@ from django.contrib import admin
 
 from dj_control_room_base.core import BasePanelAdmin
 
-from .admin_integration import unregister_panel_placeholders
+from .admin_integration import get_hub_admin_site, unregister_panel_placeholders
 from .models import DjControlRoomDashboard
 
 
-@admin.register(DjControlRoomDashboard)
+@admin.register(DjControlRoomDashboard, site=get_hub_admin_site())
 class DjControlRoomDashboardAdmin(BasePanelAdmin):
     """
     Admin entry for the DJ Control Room dashboard.
