@@ -19,6 +19,7 @@ DJ_CONTROL_ROOM_SETTINGS = {
     "PANEL_ADMIN_REGISTRATION": {},
     "LOAD_DEFAULT_CSS": True,
     "EXTRA_CSS": [],
+    "ADMIN_SITE": "django.contrib.admin.site",
 }
 ```
 
@@ -175,6 +176,20 @@ Admin Sidebar:
   - URLs Panel
 ```
 
+### Using a custom admin site
+
+If your project has more than one `AdminSite`, set `ADMIN_SITE` to the dotted path of the site Django Control Room should use. The dashboard and the panel entries are registered there, and the dashboard pages use that site's header, sidebar and login:
+
+```python
+DJ_CONTROL_ROOM_SETTINGS = {
+    "ADMIN_SITE": "myproject.admin.custom_site",
+}
+```
+
+Panels that haven't been updated for custom admin sites register their placeholder entry on Django's default admin site, and a panel can be pointed at another site through its own `ADMIN_SITE` setting. Whichever site a panel used, Django Control Room removes the placeholder from the default site, from its own site and from the panel's configured site, so panels only appear under Django Control Room unless you opted in as described above.
+
+> **Note:** The site must be importable when Django loads apps. This also needs a version of `dj-control-room-base` that supports `ADMIN_SITE`; with an older version the setting has no effect and everything stays on Django's default admin site.
+
 ## Settings Reference
 
 ### `REGISTER_PANELS_IN_ADMIN`
@@ -201,6 +216,12 @@ Admin Sidebar:
 ```
 
 > **Note:** Per-panel settings override the global `REGISTER_PANELS_IN_ADMIN` setting.
+
+### `ADMIN_SITE`
+
+**Type:** `str` (dotted import path)  
+**Default:** `"django.contrib.admin.site"`  
+**Description:** The `AdminSite` the Django Control Room dashboard and panel entries are registered on, and whose header, sidebar and login the dashboard pages use. See [Using a custom admin site](#using-a-custom-admin-site).
 
 ## URL Configuration
 
